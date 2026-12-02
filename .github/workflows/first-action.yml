@@ -1,0 +1,13 @@
+
+name: First workflow
+on: workflow_dispatch
+jobs:
+  first-job:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Print greeting
+        run: echo "This is my first job"
+      - name: Print in 2nd job
+        run: |
+            echo "this is multiple line test",
+            echo "using github actions workflow."
