@@ -1,0 +1,41 @@
+name: Practice Actions
+on:
+  push:
+    branches:
+    - practice-project-01
+jobs:
+    lint-test:
+      runs-on: ubuntu-latest
+      steps:
+      - name: code checkout
+        uses: actions/checkout@v7
+      - name: install the node
+        uses: actions/setup-node@v7
+        with:
+            node-version: 24
+      - name: install the dependecies
+        run: npm ci
+      - name: Lint
+        run: npm run lint
+      - name: Test code
+        run: npm run test
+    build:
+        needs: lint-test
+        runs-on: ubuntu-latest
+        steps:
+        - name: code checkout
+          uses: actions/checkout@v7
+        - name: install the node
+          uses: actions/setup-node@v7
+          with:
+            node-version: 24
+        - name: install the dependecies
+          run: npm ci
+        - name: build the code
+          run: npm run build
+    deploy:
+        runs-on: ubuntu-latest
+        needs: build
+        steps:
+        - name: deploying the code
+          run: echo "deploying"      
