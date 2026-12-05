@@ -1,0 +1,44 @@
+name: job-artifcats
+on:
+  push:
+    branches:
+    - feature/job-artifact-1
+jobs:
+  lint-test:
+    runs-on: ubuntu-latest
+    steps:
+    - name: get code
+      uses: actions/checkout@v7
+    - name: install dependencies
+      run: npm ci
+    - name: Lint
+      run: npm lint
+    - name: Test
+      run: npm test
+  build:
+    runs-on: ubuntu-latest
+    needs: lint-test
+    steps:
+    - name: get code
+      uses: actions/checkout@v7
+    - name: install dependencies
+      run: npm ci
+    - name: build app
+      run: npm run build
+    - name: listing file
+      run: ls -la
+    - name: upload artifacts
+      uses: actions/upload-artifact@v7
+      with:
+        name: dist-files
+        path: |
+          dist
+          package.json
+    - name: listing file
+      run: ls -la
+  deploy:
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+    - name: deploy
+      run: echo "deploying"
