@@ -25,20 +25,21 @@ jobs:
       run: npm ci
     - name: build app
       run: npm run build
-    - name: listing file
-      run: ls -la
     - name: upload artifacts
       uses: actions/upload-artifact@v7
       with:
         name: dist-files
-        path: |
-          dist
-          package.json
-    - name: listing file
-      run: ls -la
+        paths: dist
+        # path: |
+        #   dist
+        #   package.json
   deploy:
     runs-on: ubuntu-latest
     needs: build
     steps:
+    - name: download artifacts
+      uses: actions/download-artifact@v8
+      with:
+        name: dist-files
     - name: deploy
       run: echo "deploying"
