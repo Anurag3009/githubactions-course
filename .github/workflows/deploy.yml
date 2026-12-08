@@ -7,11 +7,12 @@ on:
 env:
   MONGODB_DB_NAME: gha-demo
 jobs:
+  environment: testing
   test:
     env:
       MONGODB_DB_CLUSTER_ADDRESS: cluster0.15pwqcc.mongodb.net
-      MONGODB_USERNAME: mazmillian
-      MONGODB_PASSWORD: x12rtf*jhfa$&)_af
+      MONGODB_USERNAME: ${{ secrets.MONGODB_USERNAME }}
+      MONGODB_PASSWORD: ${{ secrets.MONGODB_PASSWORD }}
       PORT: 8080
     environment: testing
     runs-on: ubuntu-latest
@@ -38,3 +39,4 @@ jobs:
       - name: Output information
         run: |        
           echo "MONGODB_USERNAME: ${{ env.MONGODB_DB_NAME }}"
+          
